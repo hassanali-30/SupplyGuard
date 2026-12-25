@@ -1,0 +1,2 @@
+# Synthetic fixture; do not install these placeholder packages.
+fixture-python==2.1.0 --hash=sha256:269c54b3ea99572eb4f380f5225dd32811c22affc9d45ebdd4162e3d61f1475c

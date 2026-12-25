@@ -1,0 +1,15 @@
+{
+  "allowed_registry_hosts": [
+    "registry.npmjs.org"
+  ],
+  "allowed_licenses": [
+    "MIT",
+    "Apache-2.0",
+    "BSD-3-Clause"
+  ],
+  "blocked_packages": [
+    "npm:fixture-blocked",
+    "pypi:fixture-blocked"
+  ],
+  "minimum_hash": "sha256"
+}
