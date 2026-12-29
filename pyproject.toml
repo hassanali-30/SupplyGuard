@@ -10,7 +10,7 @@ requires-python = ">=3.10"
 dependencies = []
 
 [project.scripts]
-supplyguard = "supplyguard.cli:main"
+supplyguard-gui = "supplyguard.gui:main"
 
 [tool.setuptools.packages.find]
 include = ["supplyguard*"]
