@@ -41,6 +41,10 @@ class Policy:
     blocked_packages: frozenset[str] = frozenset()
     minimum_hash: str = "sha256"
 
+    def __post_init__(self) -> None:
+        if not isinstance(self.minimum_hash, str) or self.minimum_hash not in HASH_ALGORITHMS:
+            raise ValueError("minimum_hash must be sha256, sha384 or sha512")
+
     @classmethod
     def load(cls, value: dict) -> "Policy":
         if not isinstance(value, dict):
