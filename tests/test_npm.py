@@ -45,6 +45,10 @@ class NpmTests(unittest.TestCase):
     def test_wrong_digest_length(self):
         self.assertIn("HASH_POLICY", self.rules(self.fixture(integrity="sha512-YQ==")))
 
+    def test_direct_policy_rejects_unknown_hash_algorithm(self):
+        with self.assertRaisesRegex(ValueError, "minimum_hash must be sha256, sha384 or sha512"):
+            Policy(minimum_hash="sha1")
+
     def test_hash_strength_policy(self):
         policy = Policy(minimum_hash="sha512")
         self.assertIn("HASH_POLICY", self.rules(self.fixture(integrity=sri("sha256")), policy))
